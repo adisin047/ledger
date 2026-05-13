@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EXTRACK // 001 - Add Transaction</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#565554",
+                        "surface-container-lowest": "#000000",
+                        "tertiary-fixed-dim": "#c1d7ee",
+                        "on-background": "#e7e5e4",
+                        "on-tertiary": "#485c70",
+                        "outline-variant": "#484848",
+                        "secondary-dim": "#9d9e9e",
+                        "on-surface": "#e7e5e4",
+                        "background": "#0e0e0e",
+                        "primary-container": "#99004b",
+                        "on-tertiary-fixed": "#2d4154",
+                        "error-container": "#7f2927",
+                        "secondary-fixed-dim": "#d4d4d4",
+                        "surface-dim": "#0e0e0e",
+                        "secondary-container": "#3a3c3c",
+                        "tertiary": "#e8f2ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#0e0e0e",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "surface-tint": "#4cd6ff",
+                        "on-error-container": "#ff9993",
+                        "on-primary-fixed": "#004657",
+                        "on-primary-container": "#7bddff",
+                        "on-surface-variant": "#acabaa",
+                        "on-secondary-fixed-variant": "#5a5c5c",
+                        "primary-dim": "#cc0064",
+                        "on-tertiary-container": "#3f5467",
+                        "on-error": "#490106",
+                        "error-dim": "#bb5551",
+                        "surface-variant": "#262626",
+                        "tertiary-container": "#cfe5fd",
+                        "primary-fixed": "#b7eaff",
+                        "surface-container-high": "#202020",
+                        "on-primary-fixed-variant": "#00647b",
+                        "primary-fixed-dim": "#8ae0ff",
+                        "secondary": "#9d9e9e",
+                        "on-secondary": "#1e2021",
+                        "primary": "#ff007d",
+                        "outline": "#767575",
+                        "tertiary-dim": "#c1d7ee",
+                        "on-secondary-container": "#bfbfbf",
+                        "surface-container-highest": "#262626",
+                        "error": "#ee7d77",
+                        "surface-container": "#1a1919",
+                        "inverse-primary": "#006880",
+                        "on-tertiary-fixed-variant": "#495e71",
+                        "tertiary-fixed": "#cfe5fd",
+                        "on-secondary-fixed": "#3e4040",
+                        "inverse-surface": "#fcf8f8",
+                        "secondary-fixed": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .bg-glass {
+                @apply bg-surface-container-high/60 backdrop-blur-[24px];
+            }
+            .border-ghost {
+                @apply border border-outline-variant/15;
+            }
+            .hover-border-ghost:hover {
+                @apply border-outline-variant/30;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen relative overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex fixed top-0 left-0 right-0 z-50 items-center justify-between px-12 py-6 max-w-[1920px] mx-auto bg-zinc-950/40 backdrop-blur-2xl bg-zinc-900/20 shadow-[0_0_40px_-15px_rgba(255,0,125,0.1)] rounded-xl m-8">
+<div class="text-xl font-bold tracking-tighter text-zinc-100 uppercase font-headline">EXTRACK // 001</div>
+<div class="flex items-center space-x-12">
+<a class="font-['Space_Grotesk'] tracking-[0.1em] uppercase text-xs text-zinc-500 hover:text-primary-dim transition-all duration-300 scale-95 active:scale-90" href="#">DASHBOARD</a>
+<a class="font-['Space_Grotesk'] tracking-[0.1em] uppercase text-xs text-zinc-500 hover:text-primary-dim transition-all duration-300 scale-95 active:scale-90" href="#">LEDGER</a>
+<a class="font-['Space_Grotesk'] tracking-[0.1em] uppercase text-xs text-primary border-b-2 border-primary pb-1 hover:text-primary-dim transition-all duration-300 scale-95 active:scale-90" href="#">ANALYTICS</a>
+</div>
+<div class="flex items-center space-x-8">
+<button class="font-['Space_Grotesk'] tracking-[0.1em] uppercase text-xs text-primary hover:text-primary-dim transition-all duration-300 scale-95 active:scale-90">NEW_ENTRY</button>
+<div class="flex space-x-4">
+<span class="material-symbols-outlined text-zinc-500 hover:text-primary-dim transition-all duration-300 cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-zinc-500 hover:text-primary-dim transition-all duration-300 cursor-pointer" data-icon="settings">settings</span>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex fixed left-0 top-24 bottom-0 flex-col p-8 space-y-12 bg-zinc-950/60 backdrop-blur-3xl h-[calc(100vh-64px)] w-72 m-8 rounded-xl bg-gradient-to-b from-zinc-900/10 to-transparent shadow-2xl transition-all duration-500 ease-in-out">
+<div class="hidden">EXTRACK // 001</div>
+<div class="flex flex-col space-y-2">
+<div class="text-sm font-bold text-on-surface">OPERATOR_01</div>
+<div class="text-xs text-on-surface-variant font-mono tracking-widest uppercase">SEC_001 // DATA_TRANS</div>
+</div>
+<div class="flex flex-col space-y-4 flex-grow">
+<a class="flex items-center space-x-4 p-3 text-zinc-500 hover:bg-zinc-800/40 hover:text-zinc-100 font-['Space_Grotesk'] tracking-widest uppercase rounded-lg transition-all duration-500 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-sm">Overview</span>
+</a>
+<a class="flex items-center space-x-4 p-3 text-primary bg-primary/5 hover:bg-zinc-800/40 hover:text-zinc-100 font-['Space_Grotesk'] tracking-widest uppercase rounded-lg transition-all duration-500 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-sm">Vault</span>
+</a>
+<a class="flex items-center space-x-4 p-3 text-zinc-500 hover:bg-zinc-800/40 hover:text-zinc-100 font-['Space_Grotesk'] tracking-widest uppercase rounded-lg transition-all duration-500 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-sm">Nodes</span>
+</a>
+<a class="flex items-center space-x-4 p-3 text-zinc-500 hover:bg-zinc-800/40 hover:text-zinc-100 font-['Space_Grotesk'] tracking-widest uppercase rounded-lg transition-all duration-500 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-sm">History</span>
+</a>
+</div>
+<button class="w-full py-3 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold tracking-widest uppercase text-sm rounded-lg hover:opacity-90 transition-opacity">SYNC_LEDGER</button>
+<div class="flex flex-col space-y-4 mt-8 pt-8 border-t border-outline-variant/15">
+<a class="flex items-center space-x-4 text-zinc-500 hover:text-zinc-100 font-['Space_Grotesk'] tracking-widest uppercase text-xs transition-all duration-500 ease-in-out" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+<a class="flex items-center space-x-4 text-zinc-500 hover:text-zinc-100 font-['Space_Grotesk'] tracking-widest uppercase text-xs transition-all duration-500 ease-in-out" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span>
+<span>Terminal</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:pl-96 md:pt-40 p-6 min-h-screen flex items-center justify-center relative">
+<!-- Ambient Background Glow -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 blur-[120px] rounded-full"></div>
+</div>
+<!-- The Lens: Transaction Form Card -->
+<div class="relative z-10 w-full max-w-2xl bg-glass border-ghost hover-border-ghost rounded-xl p-12 lg:p-16 flex flex-col space-y-12 transition-all duration-300">
+<!-- Scanline Overlay -->
+<div class="absolute inset-0 pointer-events-none rounded-xl opacity-20" style="background-image: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5) 50%); background-size: 100% 4px;"></div>
+<!-- Header -->
+<div class="flex flex-col space-y-4 relative">
+<span class="font-label text-primary text-xs tracking-[0.2em] uppercase font-bold">TXN_INIT // NEW_ENTRY</span>
+<h1 class="font-headline text-5xl md:text-6xl text-on-surface tracking-tighter leading-none">Record Data</h1>
+<p class="font-body text-on-surface-variant text-lg max-w-md">Initialize a new secure transaction ledger entry into the active vault node.</p>
+</div>
+<!-- Form -->
+<form class="flex flex-col space-y-8 relative">
+<!-- Amount Input -->
+<div class="group flex flex-col relative">
+<label class="font-label text-on-surface-variant text-xs uppercase tracking-widest mb-2 transition-colors group-focus-within:text-primary" for="amount">Quant (USD)</label>
+<div class="relative flex items-center">
+<span class="absolute left-0 text-3xl font-headline text-on-surface-variant">$</span>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant/40 text-4xl font-headline text-on-surface focus:ring-0 focus:border-primary pl-8 pb-2 placeholder:text-surface-variant transition-all duration-300 outline-none" id="amount" name="amount" placeholder="0.00" required="" type="number"/>
+</div>
+</div>
+<!-- Recipient / Target -->
+<div class="group flex flex-col relative">
+<label class="font-label text-on-surface-variant text-xs uppercase tracking-widest mb-2 transition-colors group-focus-within:text-primary" for="target">Target Node</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant/40 text-xl font-body text-on-surface focus:ring-0 focus:border-primary pb-2 placeholder:text-surface-variant transition-all duration-300 outline-none" id="target" name="target" placeholder="Enter recipient ID or alias" required="" type="text"/>
+</div>
+<!-- Category Chips -->
+<div class="flex flex-col space-y-4">
+<label class="font-label text-on-surface-variant text-xs uppercase tracking-widest">Classification</label>
+<div class="flex flex-wrap gap-4">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="category" type="radio" value="transfer"/>
+<div class="px-6 py-2 rounded-full bg-surface-container-high border border-outline-variant/15 text-sm font-body text-on-surface-variant peer-checked:bg-primary/10 peer-checked:border-primary peer-checked:text-primary transition-all duration-300 hover:border-outline-variant/30">Transfer</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="category" type="radio" value="payment"/>
+<div class="px-6 py-2 rounded-full bg-surface-container-high border border-outline-variant/15 text-sm font-body text-on-surface-variant peer-checked:bg-primary/10 peer-checked:border-primary peer-checked:text-primary transition-all duration-300 hover:border-outline-variant/30">Payment</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="category" type="radio" value="deposit"/>
+<div class="px-6 py-2 rounded-full bg-surface-container-high border border-outline-variant/15 text-sm font-body text-on-surface-variant peer-checked:bg-primary/10 peer-checked:border-primary peer-checked:text-primary transition-all duration-300 hover:border-outline-variant/30">Deposit</div>
+</label>
+</div>
+</div>
+<!-- Notes Input -->
+<div class="group flex flex-col relative pt-4">
+<label class="font-label text-on-surface-variant text-xs uppercase tracking-widest mb-2 transition-colors group-focus-within:text-primary" for="notes">Memo Log (Optional)</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant/40 text-base font-body text-on-surface focus:ring-0 focus:border-primary pb-2 placeholder:text-surface-variant transition-all duration-300 outline-none" id="notes" name="notes" placeholder="Add descriptive meta-data" type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row items-center justify-end space-y-4 sm:space-y-0 sm:space-x-6 pt-8">
+<button class="font-label text-sm uppercase tracking-widest text-primary hover:text-primary-dim transition-colors border-b-2 border-primary pb-1" type="button">Cancel_Op</button>
+<button class="w-full sm:w-auto px-10 py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold text-sm tracking-[0.15em] uppercase rounded-lg hover:shadow-[0_0_20px_rgba(255,0,125,0.3)] transition-all duration-300 flex items-center justify-center space-x-2 group" type="submit">
+<span>Execute_Txn</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+</body></html>

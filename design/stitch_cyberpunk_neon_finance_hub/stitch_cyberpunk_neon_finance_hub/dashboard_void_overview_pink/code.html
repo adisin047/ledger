@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EXTRACK // Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#565554",
+                        "surface-container-lowest": "#000000",
+                        "tertiary-fixed-dim": "#c1d7ee",
+                        "on-background": "#e7e5e4",
+                        "on-tertiary": "#485c70",
+                        "outline-variant": "#484848",
+                        "secondary-dim": "#9d9e9e",
+                        "on-surface": "#e7e5e4",
+                        "background": "#0e0e0e",
+                        "primary-container": "#7a003b",
+                        "on-tertiary-fixed": "#2d4154",
+                        "error-container": "#7f2927",
+                        "secondary-fixed-dim": "#d4d4d4",
+                        "surface-dim": "#0e0e0e",
+                        "secondary-container": "#3a3c3c",
+                        "tertiary": "#e8f2ff",
+                        "on-primary": "#ffffff",
+                        "surface": "#0e0e0e",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "surface-tint": "#ff007d",
+                        "on-error-container": "#ff9993",
+                        "on-primary-fixed": "#ff007d",
+                        "on-primary-container": "#ffb3d6",
+                        "on-surface-variant": "#acabaa",
+                        "on-secondary-fixed-variant": "#5a5c5c",
+                        "primary-dim": "#cc0064",
+                        "on-tertiary-container": "#3f5467",
+                        "on-error": "#490106",
+                        "error-dim": "#bb5551",
+                        "surface-variant": "#262626",
+                        "tertiary-container": "#cfe5fd",
+                        "primary-fixed": "#ffd9ea",
+                        "surface-container-high": "#202020",
+                        "on-primary-fixed-variant": "#99004b",
+                        "primary-fixed-dim": "#ff80be",
+                        "secondary": "#9d9e9e",
+                        "on-secondary": "#1e2021",
+                        "primary": "#ff007d",
+                        "outline": "#767575",
+                        "tertiary-dim": "#c1d7ee",
+                        "on-secondary-container": "#bfbfbf",
+                        "surface-container-highest": "#262626",
+                        "error": "#ee7d77",
+                        "surface-container": "#1a1919",
+                        "inverse-primary": "#ff4d9f",
+                        "on-tertiary-fixed-variant": "#495e71",
+                        "tertiary-fixed": "#cfe5fd",
+                        "on-secondary-fixed": "#3e4040",
+                        "inverse-surface": "#fcf8f8",
+                        "secondary-fixed": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .pulse-primary {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 125, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 0, 125, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 125, 0); }
+        }
+
+        .scanlines::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- TopAppBar (Mobile & Web) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-6 max-w-[1920px] mx-auto bg-zinc-950/40 backdrop-blur-2xl rounded-xl m-8 shadow-[0_0_40px_-15px_rgba(255,0,125,0.1)]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-zinc-100 uppercase font-headline">EXTRACK // 001</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-headline tracking-[0.1em] uppercase text-xs text-primary border-b-2 border-primary pb-1 scale-95 active:scale-90 hover:text-primary/80 transition-all duration-300" href="#">DASHBOARD</a>
+<a class="font-headline tracking-[0.1em] uppercase text-xs text-zinc-500 scale-95 active:scale-90 hover:text-primary/80 transition-all duration-300" href="#">LEDGER</a>
+<a class="font-headline tracking-[0.1em] uppercase text-xs text-zinc-500 scale-95 active:scale-90 hover:text-primary/80 transition-all duration-300" href="#">ANALYTICS</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden md:flex items-center justify-center p-2 text-zinc-500 hover:text-primary/80 transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<div class="h-6 w-px bg-zinc-900/20"></div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-500 hover:text-primary/80 transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-zinc-500 hover:text-primary/80 transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<button class="font-headline tracking-[0.1em] uppercase text-xs bg-gradient-to-tr from-primary to-primary-container text-on-primary px-6 py-2 rounded-full scale-95 active:scale-90 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,0,125,0.4)]">
+                NEW_ENTRY
+            </button>
+</div>
+</header>
+<!-- SideNavBar (Web Only) -->
+<aside class="hidden md:flex fixed left-0 top-24 bottom-0 flex-col p-8 space-y-12 bg-zinc-950/60 backdrop-blur-3xl h-[calc(100vh-64px)] w-72 m-8 rounded-xl shadow-2xl z-40 scanlines">
+<div class="flex flex-col gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center overflow-hidden mb-4">
+<img alt="User Interface Bio-Link" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="High contrast black and white futuristic portrait of operator in profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Fuc3cp_QqT52waTQeJlSikp_g2tsv2H101NxvrWkD6OSubOJU2ZS6h0ThlhKlxMqYdHSJ84OYqKi04Ip1Ncx7VQV5cZ3laCk-U0g7RnXjPi24-L7Xknf0DcAQ7fI3pMehEoJ5bOP1Cdv5GVIp_4jHy9C9DFTfR56E8xcP5ecBVLbjjuOGQ4iNSg0sQ100I0MOK-jV9bWlvOsRN2h5Pswt79VEcLNyqI7fND3SahLO_j1L9EahpU7Y7YmRHjEocCGRhm1INZuhOw"/>
+</div>
+<h2 class="font-headline text-lg tracking-widest text-on-surface">OPERATOR_01</h2>
+<span class="font-label text-[10px] tracking-widest text-primary">SEC_001 // DATA_TRANS</span>
+</div>
+<div class="h-px w-full bg-gradient-to-r from-zinc-900/10 via-outline-variant/20 to-transparent"></div>
+<nav class="flex-1 flex flex-col gap-4">
+<a class="flex items-center gap-4 px-4 py-3 text-primary bg-primary/5 rounded-lg font-headline tracking-widest uppercase text-sm transition-all duration-500 ease-in-out hover:bg-zinc-800/40 hover:text-zinc-100 group relative" href="#">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full"></div>
+<span class="material-symbols-outlined text-xl" data-icon="grid_view" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+                Overview
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-zinc-500 font-headline tracking-widest uppercase text-sm transition-all duration-500 ease-in-out hover:bg-zinc-800/40 hover:text-zinc-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+                Vault
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-zinc-500 font-headline tracking-widest uppercase text-sm transition-all duration-500 ease-in-out hover:bg-zinc-800/40 hover:text-zinc-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="hub">hub</span>
+                Nodes
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-zinc-500 font-headline tracking-widest uppercase text-sm transition-all duration-500 ease-in-out hover:bg-zinc-800/40 hover:text-zinc-100" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="history">history</span>
+                History
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-6">
+<button class="w-full py-3 px-4 border border-outline-variant/30 text-primary font-headline tracking-widest uppercase text-xs rounded-lg hover:bg-primary/5 transition-all duration-300">
+                SYNC_LEDGER
+            </button>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-2 py-2 text-zinc-600 hover:text-zinc-300 transition-colors duration-300 text-xs font-headline uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-base" data-icon="help_outline">help_outline</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-2 py-2 text-zinc-600 hover:text-zinc-300 transition-colors duration-300 text-xs font-headline uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-base" data-icon="terminal">terminal</span>
+                    Terminal
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 w-full pt-32 pb-24 md:pl-[360px] pr-8 md:pr-16 relative z-10">
+<!-- Ambient Glow -->
+<div class="absolute top-40 right-20 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+<div class="max-w-7xl mx-auto flex flex-col gap-24">
+<!-- Hero / The Monolith -->
+<section class="flex flex-col gap-8 relative">
+<div class="flex items-baseline justify-between mb-4">
+<div>
+<span class="font-label text-xs tracking-[0.2em] uppercase text-primary mb-2 block">SYS_STATUS // NOMINAL</span>
+<h1 class="font-headline text-5xl md:text-7xl font-light text-on-surface tracking-tighter">Command Center</h1>
+</div>
+<div class="hidden lg:flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary pulse-primary"></div>
+<span class="font-label text-[10px] tracking-widest text-on-surface-variant uppercase">Live Sync</span>
+</div>
+</div>
+<!-- Glass Card -->
+<div class="relative bg-surface-container-high/60 backdrop-blur-3xl rounded-xl border border-outline-variant/15 p-12 md:p-20 overflow-hidden group hover:border-outline-variant/30 transition-all duration-700 scanlines">
+<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full pointer-events-none"></div>
+<div class="flex flex-col gap-4 relative z-10">
+<span class="font-label text-sm tracking-[0.1em] uppercase text-on-surface-variant">Total Net Balance</span>
+<div class="font-headline text-6xl md:text-[8rem] font-light tracking-tighter text-on-surface leading-none tabular-nums relative inline-block">
+<span class="text-primary/50 text-4xl md:text-6xl absolute -top-4 md:-top-8 -left-6 md:-left-12">$</span>
+                            1,482,904<span class="text-on-surface-variant text-3xl md:text-5xl">.00</span>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-outline-variant/10 grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-label text-[10px] tracking-widest uppercase text-primary">TOTAL INFLOW</span>
+<span class="font-body text-xl font-light text-on-surface">$842,500.00</span>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label text-[10px] tracking-widest uppercase text-primary">TOTAL OUTFLOW</span>
+<span class="font-body text-xl font-light text-on-surface">$359,596.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Asymmetric Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Minimalist Chart Column -->
+<div class="lg:col-span-8 flex flex-col gap-8 bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 relative overflow-hidden group">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label text-[10px] tracking-widest text-primary uppercase block mb-1">DATA_STREAM // FLOW</span>
+<h3 class="font-headline text-2xl text-on-surface font-light">Capital Velocity</h3>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<!-- Abstract Fine Line Chart Area -->
+<div class="h-64 relative w-full flex items-end border-b border-l border-outline-variant/20 pb-4 pl-4">
+<!-- Y Axis labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between -ml-2 text-[9px] font-label text-on-surface-variant h-full pb-4">
+<span>MAX</span>
+<span>MED</span>
+<span>MIN</span>
+</div>
+<!-- SVG Line (Placeholder for actual chart) -->
+<svg class="w-full h-full text-primary" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Gradient for fill under line -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="currentColor" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="currentColor" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 L10,75 L20,85 L30,60 L40,65 L50,40 L60,45 L70,20 L80,30 L90,10 L100,5 L100,100 L0,100 Z" fill="url(#chartGradient)"></path>
+<polyline fill="none" points="0,80 10,75 20,85 30,60 40,65 50,40 60,45 70,20 80,30 90,10 100,5" stroke="currentColor" stroke-linejoin="round" stroke-width="0.5"></polyline>
+</svg>
+<!-- X Axis labels -->
+<div class="absolute bottom-0 left-4 w-[calc(100%-1rem)] flex justify-between -mb-4 text-[9px] font-label text-on-surface-variant">
+<span>Q1</span>
+<span>Q2</span>
+<span>Q3</span>
+<span>Q4</span>
+</div>
+<!-- Decorative crosshair on hover -->
+<div class="hidden group-hover:block absolute top-0 bottom-0 w-px bg-outline-variant/30 left-1/2 pointer-events-none transition-opacity"></div>
+</div>
+</div>
+<!-- Recent Activity List Column -->
+<div class="lg:col-span-4 flex flex-col gap-12">
+<div>
+<span class="font-label text-[10px] tracking-widest text-primary uppercase block mb-1">LOG // TRACE</span>
+<h3 class="font-headline text-xl text-on-surface font-light">Recent Protocol</h3>
+</div>
+<div class="flex flex-col gap-10">
+<!-- Item 1 -->
+<div class="flex items-start justify-between group cursor-pointer relative">
+<!-- Ghost border indicator on hover -->
+<div class="absolute -left-4 top-1/2 -translate-y-1/2 w-[2px] h-0 bg-primary group-hover:h-full transition-all duration-300"></div>
+<div class="flex flex-col gap-1">
+<span class="font-headline text-sm tracking-wide text-on-surface uppercase group-hover:text-primary transition-colors">Inbound Transfer</span>
+<span class="font-body text-xs text-on-surface-variant font-light">NODE_ALPHA // TX_9921</span>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-headline text-sm text-on-surface">+ $42,000.00</span>
+<span class="font-label text-[9px] text-on-surface-variant uppercase tracking-wider">12 MIN AGO</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start justify-between group cursor-pointer relative">
+<div class="absolute -left-4 top-1/2 -translate-y-1/2 w-[2px] h-0 bg-primary group-hover:h-full transition-all duration-300"></div>
+<div class="flex flex-col gap-1">
+<span class="font-headline text-sm tracking-wide text-on-surface uppercase group-hover:text-primary transition-colors">Contract Executed</span>
+<span class="font-body text-xs text-on-surface-variant font-light">SMART_CTX // 88A1</span>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-headline text-sm text-on-surface">- $1,250.00</span>
+<span class="font-label text-[9px] text-on-surface-variant uppercase tracking-wider">4 HRS AGO</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-start justify-between group cursor-pointer relative">
+<div class="absolute -left-4 top-1/2 -translate-y-1/2 w-[2px] h-0 bg-primary group-hover:h-full transition-all duration-300"></div>
+<div class="flex flex-col gap-1">
+<span class="font-headline text-sm tracking-wide text-on-surface uppercase group-hover:text-primary transition-colors">System Audit</span>
+<span class="font-body text-xs text-on-surface-variant font-light">SEC_PROTOCOL // PASS</span>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-headline text-sm text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="check_circle">check_circle</span>
+</span>
+<span class="font-label text-[9px] text-on-surface-variant uppercase tracking-wider">1 DAY AGO</span>
+</div>
+</div>
+</div>
+<button class="mt-4 text-xs font-label uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors self-start border-b border-outline-variant/40 pb-1">
+                        VIEW_ALL_LOGS
+                    </button>
+</div>
+</section>
+</div>
+</main>
+</body></html>
